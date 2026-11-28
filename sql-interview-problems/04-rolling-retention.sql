@@ -10,7 +10,7 @@
 -- Prompt
 -- ------
 -- Given `user_activity (user_id, active_date)`, compute D7 retention by
--- cohort day — of users first seen on day D, what fraction were active on
+-- cohort day: of users first seen on day D, what fraction were active on
 -- exactly day D+7?
 --
 -- Why this problem matters

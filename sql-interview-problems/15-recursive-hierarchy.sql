@@ -36,9 +36,9 @@
 -- ============================================================================
 -- Approach
 -- ============================================================================
--- Step 1: Base case — each employee sits at their own level 0, pointing
+-- Step 1: Base case. Each employee sits at their own level 0, pointing
 --         at themselves, with the chain seeded as just their name.
--- Step 2: Recursive step — join the current row's manager_id back into
+-- Step 2: Recursive step. Join the current row's manager_id back into
 --         employees to add the next person above in the chain, bumping
 --         depth and appending to the chain string.
 -- Step 3: Carry a visited-id path and stop recursion if dirty data would

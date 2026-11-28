@@ -40,8 +40,8 @@
 -- ============================================================================
 -- Approach
 -- ============================================================================
--- Step 1: Find each user's first view on the target day — that anchors the
---         24-hour funnel window for that user.
+-- Step 1: Find each user's first view on the target day. That view anchors
+--         the 24-hour funnel window for that user.
 -- Step 2: LEFT JOIN each user's subsequent events within 24 hours of the
 --         anchor view and take MIN(event_time) per step. One row per user.
 -- Step 3: At the outer level, count users who reached each step with the
@@ -88,5 +88,5 @@ FROM per_user;
 -- * Spark SQL lacks FILTER (WHERE ...); rewrite as
 --       SUM(CASE WHEN ... AND ... > ... THEN 1 ELSE 0 END)
 -- * For production, pre-aggregate `events` into a `user_day_events` array
---   or pivoted per-user table — self-joining raw events at marketplace
---   scale is expensive and the anchor view is the natural partition key.
+--   or pivoted per-user table. Self-joining raw events at marketplace
+--   scale is expensive, and the anchor view is the natural partition key.

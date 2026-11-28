@@ -4,7 +4,7 @@
 -- --------
 -- A travel-marketplace growth team runs a weekly-cohort retention heatmap: for each
 -- signup week, the percentage of users still active in day 0, week 1,
--- week 2, weeks 3–4, weeks 5–8. The chart is the one every growth review
+-- week 2, weeks 3-4, weeks 5-8. The chart is the one every growth review
 -- opens on, and it's the single view that best describes whether a product
 -- change bent the retention curve.
 --
@@ -25,7 +25,7 @@
 --                      conditional aggregation.
 -- Business impact:     A denominator swap (active-on-day-0 vs signed-up)
 --                      produces retention numbers greater than 100% in
---                      later weeks — a visible error that shows up in
+--                      later weeks. It's a visible error that shows up in
 --                      shipped dashboards more often than it should.
 
 -- Schema
@@ -99,11 +99,11 @@ ORDER BY cs.cohort_week;
 -- ============================================================================
 -- 1. Days-since-signup should use DATE DIFFERENCE (not raw timestamp math),
 --    or events that happen hours-but-not-a-full-day later get miscounted.
--- 2. Bucket edges: "w1" could mean days 1–7 or days 1–6 depending on
+-- 2. Bucket edges: "w1" could mean days 1-7 or days 1-6 depending on
 --    convention. Be explicit and write the convention down next to the chart.
 -- 3. The cohort SIZE denominator is the number of users who SIGNED UP in
 --    that cohort week, not the number active on Day 0. Mixing these up
---    produces > 100% retention in later buckets — a bug that ships to
+--    produces > 100% retention in later buckets, a bug that ships to
 --    production dashboards more often than anyone admits.
 -- 4. At scale, pre-aggregate per (cohort_week, user_id, bucket) in a
 --    materialised view; the pivot is cheap, the join is not.

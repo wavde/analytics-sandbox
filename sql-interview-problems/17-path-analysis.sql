@@ -26,8 +26,8 @@
 --                      number matches the stakeholder's question.
 -- Business impact:     Confusing "users who walked this path" with "times
 --                      this path was walked" is a top source of
---                      dashboard-reading errors in product analytics —
---                      the same path can have high occurrence and low
+--                      dashboard-reading errors in product analytics.
+--                      The same path can have high occurrence and low
 --                      user count when a few power users loop through it.
 
 -- Schema

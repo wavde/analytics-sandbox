@@ -21,7 +21,7 @@
 --                     reporting for any playback, browsing, or messaging
 --                     product. Most top-line retention metrics are defined
 --                     on top of it.
--- Skill demonstrated:  Fluency with the gaps-and-islands pattern —
+-- Skill demonstrated:  Fluency with the gaps-and-islands pattern:
 --                      identifying group boundaries with LAG and converting
 --                      them into group ids with a running sum.
 -- Business impact:     Miscalibrated session timeouts silently shift every
@@ -41,7 +41,7 @@
 -- Step 1: For each user, look at the previous event's timestamp with LAG.
 -- Step 2: Flag a row as "new session" (1) when there is no previous event,
 --         or when the gap exceeds 30 minutes; otherwise 0.
--- Step 3: Running-sum that flag within the user — the cumulative total is
+-- Step 3: Running-sum that flag within the user. The cumulative total is
 --         the session index.
 WITH flagged AS (
     SELECT

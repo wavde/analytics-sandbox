@@ -3,8 +3,8 @@
 -- Scenario
 -- --------
 -- A streaming service's SRE team tracks playback-start latency by
--- region and needs the tail of the distribution — P50, P90, P99 per
--- region — to monitor SLOs. Means hide the tail; the tail is the user
+-- region and needs the tail of the distribution (P50, P90, P99 per
+-- region) to monitor SLOs. Means hide the tail; the tail is the user
 -- experience that drives churn complaints. Where a region has very few
 -- samples in a reporting window, the P99 is effectively noise and should
 -- be flagged as such.
@@ -19,13 +19,13 @@
 -- ------------------------
 -- Business relevance: Tail metrics (latency P99, order-value P90) are the
 --                     standard way to describe user experience and
---                     unit-economics risk — often more informative than
---                     means.
+--                     unit-economics risk, and they're often more
+--                     informative than means.
 -- Skill demonstrated:  Fluency with PERCENTILE_CONT / PERCENTILE_DISC,
 --                      and the statistical judgment to flag under-sampled
 --                      groups rather than report noise as signal.
--- Business impact:     A P99 reported from 10 samples is essentially the
---                      max of 10 draws — reacting to it triggers false
+-- Business impact:     A P99 reported from 10 samples is little more than
+--                      the max of 10 draws. Reacting to it triggers false
 --                      alarms and erodes the team's on-call credibility.
 
 -- Schema
@@ -55,7 +55,7 @@ ORDER BY p90 DESC;
 -- CONT interpolates between adjacent values (returns any real number in
 -- the observed range). DISC returns an actual observed value. Use CONT
 -- for continuous metrics (revenue, latency). Use DISC when a made-up
--- intermediate would be nonsensical — for example, "median item count"
+-- intermediate would be nonsensical. For example, "median item count"
 -- should be an integer.
 --
 -- Dialect notes:
@@ -63,10 +63,10 @@ ORDER BY p90 DESC;
 -- * Spark SQL: use PERCENTILE (inverse distribution function) on arrays:
 --     PERCENTILE(order_value, array(0.5, 0.9, 0.99))
 -- * Snowflake / BigQuery: APPROX_PERCENTILE / APPROX_QUANTILES for
---   sublinear memory on huge tables. Document the switch — approximate
---   is not exact, and SRE alert thresholds should account for that.
+--   sublinear memory on huge tables. Document the switch, because approximate
+--   is not exact and SRE alert thresholds should account for that.
 --
 -- Sample-size rule of thumb: roughly 100 * (1 - p) observations per group
 -- are needed for a stable P_p estimate. At n = 20, P99 is 0.2 observations
--- in the tail — effectively the max of 20 draws. That's the reliability
--- flag's reason to exist.
+-- in the tail, so it's effectively the max of 20 draws. That's the
+-- reliability flag's reason to exist.

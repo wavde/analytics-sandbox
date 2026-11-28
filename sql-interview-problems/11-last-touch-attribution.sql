@@ -23,8 +23,8 @@
 -- Skill demonstrated:  An as-of join done correctly with LEFT JOIN +
 --                      window ROW_NUMBER, plus a guarded default bucket
 --                      for the no-touch case.
--- Business impact:     An INNER JOIN here silently drops "direct" revenue
---                      — often the largest bucket — and shifts spend
+-- Business impact:     An INNER JOIN here silently drops "direct" revenue,
+--                      which is often the largest bucket, and shifts spend
 --                      decisions toward whichever paid channel happens to
 --                      be nearest in time to a purchase.
 --
@@ -78,7 +78,7 @@ ORDER BY attributed_revenue DESC;
 -- ============================================================================
 -- Pitfalls
 -- ============================================================================
--- 1. INNER JOIN loses direct-attributed purchases entirely — often the
+-- 1. INNER JOIN loses direct-attributed purchases entirely. That is often the
 --    biggest bucket, and the "pure" conversions advertisers most want to
 --    see.
 -- 2. Not partitioning by (user_id, purchased_at) yields one attributed row

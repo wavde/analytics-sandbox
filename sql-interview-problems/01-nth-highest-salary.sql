@@ -4,7 +4,7 @@
 -- --------
 -- A compensation analytics team at a large tech company is auditing pay bands across a job
 -- family. They need to pull, for any given band, the Nth highest distinct
--- salary — not the Nth highest employee, and not a duplicate-inflated rank.
+-- salary (not the Nth highest employee, and not a duplicate-inflated rank).
 -- When there is no Nth value (the band has fewer than N distinct salaries),
 -- the report should return NULL rather than an empty row so downstream
 -- dashboards render cleanly.
@@ -20,8 +20,8 @@
 --                     review tooling all rely on percentile-like lookups
 --                     against distinct salaries, not raw rows.
 -- Skill demonstrated:  Correct handling of duplicates and missing values in
---                      ranked lookups — the core signal that a candidate
---                      reaches past LIMIT/OFFSET when it matters.
+--                      ranked lookups. This is the core signal that a
+--                      candidate reaches past LIMIT/OFFSET when it matters.
 -- Business impact:     A ranking that silently double-counts duplicate
 --                      salaries, or returns no row instead of NULL, feeds
 --                      bad numbers into comp committees and board decks.
@@ -58,7 +58,7 @@ WHERE rnk = :n;                            -- bind :n at the application layer
 --   SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET :n-1;
 -- Problems:
 --   1. Returns zero rows (not NULL) when N exceeds the number of distinct
---      salaries — the dashboard contract here wants a NULL.
+--      salaries. The dashboard contract here wants a NULL.
 --   2. Without DISTINCT, OFFSET skips rows, not ranks, so ties corrupt the
 --      answer.
 --
