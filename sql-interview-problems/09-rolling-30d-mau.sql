@@ -23,7 +23,7 @@
 --                      approximate tradeoff at scale.
 -- Business impact:     A MAU number that is silently approximate (or
 --                      silently exact but wildly expensive) drives cost
---                      and trust problems in equal measure — approximate
+--                     and trust problems in equal measure: approximate
 --                      where stakeholders expect exact, or an overnight
 --                      pipeline that misses SLA.
 
@@ -36,13 +36,13 @@
 -- ============================================================================
 -- Approach
 -- ============================================================================
--- Step 1: Reduce events to (user_id, active_date) — one row per active user
+-- Step 1: Reduce events to (user_id, active_date), one row per active user
 --         per day.
 -- Step 2: For every report day in the data, join every (user, active_date)
 --         that falls in the trailing 30-day window.
 -- Step 3: Count distinct users per report day.
 -- Step 4: For very large data, switch to an approximate distinct count
---         (HyperLogLog) — see solution B.
+--         (HyperLogLog). See solution B.
 
 -- ============================================================================
 -- Solution A: self-join per report-day (exact, expensive)
@@ -70,8 +70,8 @@ ORDER BY r.report_date;
 -- Solution B: approximate distinct count (for billion-row data)
 -- ============================================================================
 -- COUNT(DISTINCT ...) OVER (range frame) is not standard SQL. The scalable
--- substitute is HyperLogLog via APPROX_COUNT_DISTINCT over a windowed frame
--- — approximate, cheap, and monotone:
+-- substitute is HyperLogLog via APPROX_COUNT_DISTINCT over a windowed frame,
+-- which is approximate, cheap, and monotone:
 --
 --   SELECT report_date,
 --          APPROX_COUNT_DISTINCT(user_id) OVER (
@@ -87,10 +87,10 @@ ORDER BY r.report_date;
 -- ============================================================================
 -- Tradeoff checklist
 -- ============================================================================
--- 1. COUNT(DISTINCT ...) OVER is not allowed in portable SQL — don't rely
+-- 1. COUNT(DISTINCT ...) OVER is not allowed in portable SQL. Don't rely
 --    on it even if a single engine accepts it.
 -- 2. Solution A is exact but quadratic-ish in the size of the active-user
 --    table. At billion-event scale it's a pipeline cost problem.
 -- 3. Solution B trades ~1-2% error for sublinear memory. Document the
---    switch — approximate is not exact, and some consumers (finance,
+--    switch: approximate is not exact, and some consumers (finance,
 --    external reporting) will refuse it.

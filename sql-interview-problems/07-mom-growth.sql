@@ -25,8 +25,8 @@
 --                      of missing-month calendar spines.
 -- Business impact:     A divide-by-zero or dropped month in a growth table
 --                      shows up directly in executive and external-facing
---                      materials — the kind of error that forces a public
---                      correction.
+--                      materials. It's the kind of error that forces a
+--                      public correction.
 
 -- Schema
 -- CREATE TABLE orders (
@@ -71,8 +71,8 @@ ORDER BY month_start;
 --    zero-revenue month. Rare, but real for new regions or new products.
 -- 2. A month with no orders at all will silently be absent from the result.
 --    When every month must appear (filled with zero), join against a
---    generated calendar spine — generate_series in Postgres, sequence() in
---    Spark, an explicit dim_date in a warehouse.
+--    generated calendar spine (generate_series in Postgres, sequence() in
+--    Spark, an explicit dim_date in a warehouse).
 -- 3. Timezone: DATE_TRUNC uses the session timezone. For a global business,
 --    standardise on one canonical TZ (usually UTC) and cast ordered_at
---    before truncating — otherwise cross-year boundaries drift by a day.
+--    before truncating. Otherwise cross-year boundaries drift by a day.

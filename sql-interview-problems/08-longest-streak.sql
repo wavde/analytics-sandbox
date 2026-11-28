@@ -19,9 +19,9 @@
 -- ------------------------
 -- Business relevance: Longest-streak stats are a standard habit-formation
 --                     metric and also show up wherever consecutive-run
---                     logic matters — uptime, subscription continuity,
+--                     logic matters: uptime, subscription continuity,
 --                     consecutive wins.
--- Skill demonstrated:  The "date minus row number" island key — the
+-- Skill demonstrated:  The "date minus row number" island key. It's the
 --                      cleanest way to assign run ids over consecutive
 --                      integers or dates without a LAG-and-running-sum.
 -- Business impact:     Streak numbers frequently surface in user-facing

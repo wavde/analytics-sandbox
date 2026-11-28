@@ -4,7 +4,7 @@
 -- --------
 -- A global marketplace for short-term rentals measures search-to-book conversion within a 24-hour window: a
 -- guest who searches, then clicks a listing within 24 hours, then books
--- within 24 hours of that click. The chained timing matters — a booking
+-- within 24 hours of that click. The chained timing matters: a booking
 -- that happens 10 days after a search is not attributable to that search
 -- session, and counting it inflates the funnel.
 --
@@ -91,7 +91,7 @@ FROM first_purchases;
 -- Why chained MIN timestamps
 -- ============================================================================
 -- A three-way self-join across events with user/time ordering constraints
--- works, but explodes when a user has many events per step — the
+-- works, but explodes when a user has many events per step. The
 -- intermediate cartesian product followed by DISTINCT is O(N^3) and
 -- produces wrong denominators for percent-conversion. The safer pattern is
 -- to collapse one step at a time: pick the first valid add after the chosen

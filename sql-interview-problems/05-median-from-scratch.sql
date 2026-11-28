@@ -3,8 +3,8 @@
 -- Scenario
 -- --------
 -- A food-delivery marketplace surfaces "typical order value" in merchant-facing reporting.
--- The typical value is the median of order values, not the mean — long
--- right tails from large group orders make the mean misleading. The
+-- The typical value is the median of order values, not the mean, because
+-- long right tails from large group orders make the mean misleading. The
 -- reporting runtime is a SQL engine whose percentile function is either
 -- unavailable or unreliable on the data volumes involved, so the median
 -- has to be computed from first principles.
@@ -20,9 +20,9 @@
 --                     fare, session length) is a recurring need for any
 --                     engine or dialect where percentile functions are
 --                     missing, slow, or non-deterministic.
--- Skill demonstrated:  Knowing what a median actually is — the middle
+-- Skill demonstrated:  Knowing what a median actually is (the middle
 --                      ordered value for odd n, the average of the two
---                      middle values for even n — and expressing that
+--                      middle values for even n) and expressing that
 --                      directly with ROW_NUMBER and COUNT.
 -- Business impact:     Reporting the mean in place of the median on
 --                      heavy-tailed distributions consistently overstates
@@ -67,9 +67,9 @@ WHERE
 --             middle rows; AVG returns their mean.
 --
 -- Works in PostgreSQL and Spark SQL. In Spark, integer division only holds
--- when both operands are integers — cast `n` to int explicitly.
+-- when both operands are integers, so cast `n` to int explicitly.
 --
 -- Grouped median: add PARTITION BY dept to both window functions. This is
 -- harder to express with percentile functions in some dialects, and the
--- ROW_NUMBER trick has predictable memory cost — one sort per partition,
+-- ROW_NUMBER trick has predictable memory cost: one sort per partition,
 -- no hidden accumulator behaviour.

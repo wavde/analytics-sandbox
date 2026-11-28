@@ -11,8 +11,8 @@
 -- Prompt
 -- ------
 -- Given `daily_activity (user_id, activity_date)`, return each user's
--- current active streak — the number of consecutive days ending at their
--- most recent activity — along with its start and end dates.
+-- current active streak (the number of consecutive days ending at their
+-- most recent activity), along with its start and end dates.
 --
 -- Why this problem matters
 -- ------------------------
@@ -20,8 +20,8 @@
 --                     (streak badges, "don't break your streak" prompts),
 --                     which in turn drive DAU retention.
 -- Skill demonstrated:  Applying gaps-and-islands and then selecting only
---                      the most recent island per user — distinguishing
---                      "longest ever" from "currently active" semantics.
+--                      the most recent island per user. That's what
+--                      separates "longest ever" from "currently active".
 -- Business impact:     A stale-streak bug keeps long-ago power users at
 --                      the top of "active streak" leaderboards forever,
 --                      which both misleads internal reporting and
@@ -35,12 +35,12 @@
 -- Approach
 -- ============================================================================
 -- Step 1: Compute the "date minus row number" island key per user (same
---         trick as problem 08) — consecutive dates share a key, gaps
+--         trick as problem 08). Consecutive dates share a key, and gaps
 --         break it.
 -- Step 2: Aggregate to one row per (user, island) with length and
 --         start/end dates.
 -- Step 3: Within each user, keep only the island with the most recent end
---         date — that is the current (or most-recently-ended) streak.
+--         date. That is the current (or most-recently-ended) streak.
 WITH islands AS (
     SELECT
         user_id,
@@ -82,7 +82,7 @@ ORDER BY current_streak_days DESC;
 -- The "is it still current?" question
 -- ============================================================================
 -- The query above returns the last streak regardless of how stale. In real
--- product reporting the streak usually must include yesterday or today —
+-- product reporting the streak usually must include yesterday or today,
 -- i.e., streak_end >= CURRENT_DATE - INTERVAL '1 day'. Add that filter
 -- when promoting this to a daily dashboard:
 --
