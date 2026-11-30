@@ -92,3 +92,7 @@ LIMIT 10;
 -- GROUP BY materialises only distinct 3-tuples. For large event tables,
 -- push a ROW_NUMBER filter (keep pos <= K_max) or sessionise first so
 -- paths do not bridge logically distinct sessions.
+--
+-- Spark SQL: works as written, including the named WINDOW clause; write the
+-- time-bounded variant's interval as INTERVAL 1 HOUR. On an engine without
+-- named windows, repeat OVER (PARTITION BY user_id ORDER BY pos) on each LAG.

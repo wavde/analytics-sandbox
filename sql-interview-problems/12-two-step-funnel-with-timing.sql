@@ -100,3 +100,7 @@ FROM first_purchases;
 -- Taking independent MIN(event_at) values for each event type is wrong:
 -- an earlier invalid add or purchase can precede the selected prior step.
 -- Step K should always be measured against step K-1.
+--
+-- Dialect notes: Spark SQL writes the windows as INTERVAL 24 HOURS (no quotes).
+-- Spark 3.0+ accepts COUNT(*) FILTER (WHERE ...); on an engine without the
+-- FILTER clause, use COUNT(CASE WHEN added_at IS NOT NULL THEN 1 END).

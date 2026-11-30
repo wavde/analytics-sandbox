@@ -79,3 +79,7 @@ ORDER BY cohort_date;
 --      and conditional aggregation. At scale the single-join form with a
 --      pre-aggregated daily activity table is usually cheaper than multiple
 --      self-joins.
+--
+-- Dialect notes: Spark SQL writes the offset as date_add(c.cohort_date, 7)
+-- (or c.cohort_date + INTERVAL 7 DAYS) and the day difference in follow-up 3
+-- as datediff(a.active_date, c.cohort_date). The rest is portable.

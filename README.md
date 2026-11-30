@@ -4,7 +4,7 @@
 
 Intended audience: practitioners brushing up on window-function patterns, candidates preparing for data science or analytics engineering interviews at large consumer tech companies, and interviewers assembling a question bank.
 
-> **Note:** this repo has no CI. The SQL is reference material, not executed against a live schema.
+> **Note:** the SQL is reference material, not executed against a live schema. CI checks that the problem list, counts and links agree with the files.
 
 ## Contents
 
