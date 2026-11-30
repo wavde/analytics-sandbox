@@ -42,6 +42,6 @@ Each file is self-contained:
 | 17 | [Top 3-step user paths](17-path-analysis.sql) | `LAG(..., k)`, users vs occurrences distinction |
 | 18 | [Event deduplication](18-event-dedup.sql) | Burst-collapse gaps-and-islands, transitive-window subtlety |
 
-Files are intentionally short, roughly 2-3 KB each and readable top-to-bottom.
+Files are intentionally short, roughly 3-5 KB each and readable top-to-bottom.
 The "pitfalls" and "dialect notes" sections are the point: they capture where
 each pattern generalises and where it quietly breaks in production.

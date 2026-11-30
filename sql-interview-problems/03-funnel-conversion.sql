@@ -85,7 +85,8 @@ FROM per_user;
 -- * The ordering constraint ("must occur AFTER the previous step") is the
 --   trap. Dropping it gives an inflated conversion rate because users who
 --   add to cart BEFORE viewing the specific product still get counted.
--- * Spark SQL lacks FILTER (WHERE ...); rewrite as
+-- * Spark SQL 3.0+ accepts FILTER (WHERE ...). On Spark 2.x, or an engine
+--   without the FILTER clause, rewrite as
 --       SUM(CASE WHEN ... AND ... > ... THEN 1 ELSE 0 END)
 -- * For production, pre-aggregate `events` into a `user_day_events` array
 --   or pivoted per-user table. Self-joining raw events at marketplace

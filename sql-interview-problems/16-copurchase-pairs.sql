@@ -79,3 +79,5 @@ LIMIT 10;
 --   ORDER BY lift DESC;
 --
 -- Lift > 1 means the pair appears together more often than chance.
+--
+-- Spark SQL: works as written.
